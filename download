@@ -1,0 +1,118 @@
+import React from 'react';
+import { User, Package, MapPin, CreditCard, Settings, ChevronRight, ArrowLeft, LogOut } from 'lucide-react';
+import { motion } from 'motion/react';
+
+interface ProfileViewProps {
+  onBack: () => void;
+}
+
+export default function ProfileView({ onBack }: ProfileViewProps) {
+  // Mock user data
+  const userData = {
+    name: "Carolina Jiménez",
+    email: "carolina.j@example.com",
+    phone: "+57 300 123 4567",
+    memberSince: "Octubre 2023",
+    ordersCount: 12,
+    points: 450
+  };
+
+  const menuItems = [
+    { icon: <Package className="w-5 h-5" />, label: "Mis Pedidos", sub: "Rastrea tus compras", color: "bg-blue-100 text-blue-600" },
+    { icon: <MapPin className="w-5 h-5" />, label: "Direcciones", sub: "Gestiona tus lugares de entrega", color: "bg-orange-100 text-orange-600" },
+    { icon: <CreditCard className="w-5 h-5" />, label: "Métodos de Pago", sub: "Tarjetas y medios guardados", color: "bg-green-100 text-green-600" },
+    { icon: <Settings className="w-5 h-5" />, label: "Configuración", sub: "Privacidad y seguridad", color: "bg-purple-100 text-purple-600" }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-8">
+      <div className="max-w-4xl mx-auto">
+        {/* Header */}
+        <button 
+          onClick={onBack}
+          className="flex items-center gap-2 text-gray-600 hover:text-terracotta transition-colors font-bold mb-8"
+        >
+          <ArrowLeft className="w-5 h-5" /> Volver a la tienda
+        </button>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Sidebar / Profile Card */}
+          <div className="lg:col-span-1">
+            <motion.div 
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="bg-white rounded-3xl p-8 product-card-shadow text-center"
+            >
+              <div className="w-24 h-24 bg-beige rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-white shadow-inner relative">
+                <User className="w-12 h-12 text-terracotta" />
+                <div className="absolute bottom-0 right-0 w-8 h-8 bg-green-500 border-4 border-white rounded-full"></div>
+              </div>
+              <h3 className="text-xl font-display font-bold text-gray-800">{userData.name}</h3>
+              <p className="text-sm text-gray-500 mb-6">{userData.email}</p>
+              
+              <div className="grid grid-cols-2 gap-4 border-t border-gray-100 pt-6">
+                <div>
+                  <p className="text-xs text-gray-400 uppercase font-bold">Pedidos</p>
+                  <p className="text-lg font-bold text-gray-800">{userData.ordersCount}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-gray-400 uppercase font-bold">Puntos</p>
+                  <p className="text-lg font-bold text-terracotta">{userData.points}</p>
+                </div>
+              </div>
+            </motion.div>
+
+            <button className="w-full mt-6 bg-white py-4 rounded-2xl flex items-center justify-center gap-2 text-red-500 font-bold hover:bg-red-50 transition-colors border border-transparent hover:border-red-100">
+              <LogOut className="w-5 h-5" /> Cerrar Sesión
+            </button>
+          </div>
+
+          {/* Main Content */}
+          <div className="lg:col-span-2">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="space-y-4"
+            >
+              <h2 className="text-2xl font-display font-bold text-gray-800 mb-6 px-2">Mi Cuenta</h2>
+              
+              {menuItems.map((item, i) => (
+                <div 
+                  key={i}
+                  className="bg-white rounded-2xl p-5 product-card-shadow flex items-center justify-between group cursor-pointer border border-transparent hover:border-terracotta/10 transition-all active:scale-95"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className={`w-12 h-12 ${item.color} rounded-xl flex items-center justify-center`}>
+                      {item.icon}
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-gray-800">{item.label}</h4>
+                      <p className="text-xs text-gray-500">{item.sub}</p>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-5 h-5 text-gray-300 group-hover:text-terracotta transition-colors" />
+                </div>
+              ))}
+
+              {/* Promo Card */}
+              <div className="mt-8 bg-footer rounded-3xl p-8 relative overflow-hidden">
+                <div className="relative z-10">
+                  <h4 className="text-white text-xl font-bold mb-2">Angels Plus+</h4>
+                  <p className="text-white/70 text-sm mb-6 max-w-[200px]">
+                    Únete al club y recibe envíos gratis en todas tus compras superiores a $100.000 COP.
+                  </p>
+                  <button className="bg-terracotta text-white px-6 py-2 rounded-full text-sm font-bold hover:bg-terracotta/90 transition-all">
+                    Saber más
+                  </button>
+                </div>
+                <div className="absolute -top-10 -right-10 w-40 h-40 bg-terracotta/20 rounded-full blur-3xl"></div>
+                <div className="absolute -bottom-10 right-20 w-32 h-32 bg-angels-pink/10 rounded-full blur-2xl"></div>
+                <span className="absolute top-8 right-8 text-6xl opacity-20 filter grayscale invert">💎</span>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

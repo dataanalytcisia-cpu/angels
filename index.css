@@ -1,0 +1,204 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useState } from 'react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import ProductSection from './components/ProductSection';
+import CatalogSection from './components/CatalogSection';
+import BrandsSection from './components/BrandsSection';
+import FavoritesView from './components/FavoritesView';
+import ProfileView from './components/ProfileView';
+import OrdersView from './components/OrdersView';
+import WholesaleView from './components/WholesaleView';
+import NewArrivalsView from './components/NewArrivalsView';
+import BrandsDirectoryView from './components/BrandsDirectoryView';
+import MakeupView from './components/MakeupView';
+import SkinCareView from './components/SkinCareView';
+import AccessoriesView from './components/AccessoriesView';
+import Footer from './components/Footer';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
+import { MOCK_ORDERS } from './constants';
+
+export default function App() {
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [currentView, setCurrentView] = useState<'home' | 'favorites' | 'profile' | 'orders' | 'wholesale' | 'newArrivals' | 'brands' | 'makeup' | 'skinCare' | 'accessories'>('home');
+  const [favorites, setFavorites] = useState<number[]>([]);
+
+  const scrollToProducts = () => {
+    setCurrentView('home');
+    setTimeout(() => {
+      const productSection = document.getElementById('products');
+      if (productSection) {
+        productSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 100);
+  };
+
+  const scrollToCatalogs = () => {
+    setCurrentView('home');
+    setTimeout(() => {
+      const catalogSection = document.getElementById('catalogs');
+      if (catalogSection) {
+        catalogSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 100);
+  };
+
+  const handleSelectCategory = (category: string | null) => {
+    setCurrentView('home');
+    setSelectedCategory(category);
+    if (category) {
+      setTimeout(scrollToProducts, 100);
+    }
+  };
+
+  const handleToggleFavorite = (id: number) => {
+    setFavorites(prev => 
+      prev.includes(id) ? prev.filter(fid => fid !== id) : [...prev, id]
+    );
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navbar 
+        onShowHome={() => setCurrentView('home')}
+        onSelectCategory={handleSelectCategory} 
+        onShowOffers={scrollToProducts} 
+        onShowCatalogs={scrollToCatalogs}
+        onShowFavorites={() => setCurrentView('favorites')}
+        onShowProfile={() => setCurrentView('profile')}
+        onShowOrders={() => setCurrentView('orders')}
+        onShowWholesale={() => setCurrentView('wholesale')}
+        onShowNewArrivals={() => setCurrentView('newArrivals')}
+        onShowBrands={() => setCurrentView('brands')}
+        onShowMakeup={() => setCurrentView('makeup')}
+        onShowSkinCare={() => setCurrentView('skinCare')}
+        onShowAccessories={() => setCurrentView('accessories')}
+        favoritesCount={favorites.length}
+        ordersCount={MOCK_ORDERS.length}
+      />
+      
+      <main className="flex-1">
+        {currentView === 'home' ? (
+          <>
+            <Hero />
+            <ProductSection 
+              selectedCategory={selectedCategory} 
+              favorites={favorites}
+              onToggleFavorite={handleToggleFavorite}
+            />
+            
+            {/* Promotional Banner */}
+            <div className="w-full h-[200px] sm:h-[300px] relative overflow-hidden">
+              <img 
+                src="https://picsum.photos/seed/promo/1920/600" 
+                alt="Promotion" 
+                className="w-full h-full object-cover"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
+                <div className="text-center text-white">
+                  <h2 className="text-4xl sm:text-6xl font-display font-bold mb-4">OFERTAS IMPERDIBLES</h2>
+                  <button 
+                    onClick={scrollToProducts}
+                    className="bg-white text-terracotta px-8 py-3 rounded-full font-bold hover:bg-terracotta hover:text-white transition-all shadow-lg"
+                  >
+                    Ver todo
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <CatalogSection />
+            <BrandsSection />
+          </>
+        ) : currentView === 'favorites' ? (
+          <FavoritesView 
+            favorites={favorites} 
+            onToggleFavorite={handleToggleFavorite}
+            onBack={() => setCurrentView('home')}
+          />
+        ) : currentView === 'profile' ? (
+          <ProfileView onBack={() => setCurrentView('home')} />
+        ) : currentView === 'orders' ? (
+          <OrdersView onBack={() => setCurrentView('home')} />
+        ) : currentView === 'wholesale' ? (
+          <WholesaleView onBack={() => setCurrentView('home')} />
+        ) : currentView === 'newArrivals' ? (
+          <NewArrivalsView 
+            favorites={favorites}
+            onToggleFavorite={handleToggleFavorite}
+            onBack={() => setCurrentView('home')} 
+          />
+        ) : currentView === 'brands' ? (
+          <BrandsDirectoryView onBack={() => setCurrentView('home')} />
+        ) : currentView === 'makeup' ? (
+          <MakeupView 
+            favorites={favorites}
+            onToggleFavorite={handleToggleFavorite}
+            onBack={() => setCurrentView('home')} 
+          />
+        ) : currentView === 'skinCare' ? (
+          <SkinCareView 
+            favorites={favorites}
+            onToggleFavorite={handleToggleFavorite}
+            onBack={() => setCurrentView('home')} 
+          />
+        ) : (
+          <AccessoriesView 
+            favorites={favorites}
+            onToggleFavorite={handleToggleFavorite}
+            onBack={() => setCurrentView('home')} 
+          />
+        )}
+
+        {/* Benefits Bar */}
+        <div className="bg-beige py-8 px-4 sm:px-8">
+          <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-terracotta/10 flex items-center justify-center text-terracotta">
+                <span className="text-2xl">🚚</span>
+              </div>
+              <div>
+                <h5 className="font-bold text-sm">Envíos nacionales</h5>
+                <p className="text-xs text-gray-500">A todo el país</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-terracotta/10 flex items-center justify-center text-terracotta">
+                <span className="text-2xl">⭐</span>
+              </div>
+              <div>
+                <h5 className="font-bold text-sm">Excelente calidad</h5>
+                <p className="text-xs text-gray-500">Productos originales</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-terracotta/10 flex items-center justify-center text-terracotta">
+                <span className="text-2xl">🛒</span>
+              </div>
+              <div>
+                <h5 className="font-bold text-sm">Compra fácil y segura</h5>
+                <p className="text-xs text-gray-500">Múltiples medios de pago</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-terracotta/10 flex items-center justify-center text-terracotta">
+                <span className="text-2xl">💬</span>
+              </div>
+              <div>
+                <h5 className="font-bold text-sm">Asesoría personalizada</h5>
+                <p className="text-xs text-gray-500">Estamos para ayudarte</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <Footer />
+      <FloatingWhatsApp />
+    </div>
+  );
+}
